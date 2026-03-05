@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varthali Palace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f1a18;
+    color:#fff;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    z-index:1000;
+    transition:0.4s;
+}
+
+nav h2{
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    color:#d4af37;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:400;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#d4af37;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity: 1;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.4));
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:8%;
+    transform:translateY(-50%);
+    z-index:2;
+}
+
+.hero-content h1{
+    font-family:'Playfair Display',serif;
+    font-size:70px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:18px;
+    margin-bottom:30px;
+    opacity:0.8;
+}
+
+.btn{
+    padding:12px 30px;
+    background:#d4af37;
+    color:#000;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:500;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:#fff;
+}
+
+/* SPECIALS */
+
+.specials{
+    padding:100px 8%;
+    background:#132420;
+}
+
+.section-title{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+    margin-bottom:60px;
+    color:#d4af37;
+}
+
+.special-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:#1c2f2b;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+    transform:translateY(50px);
+    opacity:0;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    font-family:'Playfair Display',serif;
+    margin-bottom:10px;
+    color:#d4af37;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* ABOUT */
+
+.about{
+    padding:100px 8%;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:50px;
+}
+
+.about img{
+    width:450px;
+    border-radius:20px;
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h2{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+    margin-bottom:20px;
+    color:#d4af37;
+}
+
+/* FOOTER */
+
+footer{
+    padding:60px 8%;
+    text-align:center;
+    background:#0b1412;
+}
+
+footer h3{
+    font-family:'Playfair Display',serif;
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+footer p{
+    opacity:0.7;
+    margin-bottom:10px;
+}
+
+/* SCROLL ANIMATION */
+
+.show{
+    transform:translateY(0) !important;
+    opacity:1 !important;
+    transition:1s;
+}
+
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.hero-content h1{
+    font-size:45px;
+}
+.about{
+    flex-direction:column;
+}
+.about img{
+    width:100%;
+}
+}
+.imm{
+    width:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <img class="imm" src="varthalli image.jpg" alt="valthali"><br>
+    <h2> Varthali Palace</h2>
+    
+    <ul>
+        <li><a href="#specials">Menu</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <video class="video" autoplay muted loop>
+        <source src="varthalli palace1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1>Luxury Dining<br>Experience</h1>
+        <p>Authentic flavors crafted with passion & tradition.</p>
+        <a href="#specials" class="btn">Explore Menu</a>
+    </div>
+</section>
+
+<section class="specials" id="specials">
+    <h2 class="section-title">Chef's Specials</h2>
+    <div class="special-grid">
+        <div class="card">
+            <img src="https://feeds.abplive.com/onecms/images/uploaded-images/2023/01/12/497b5deb1c1941cc14a661fd1c2668ca1673546629057208_original.jpg?impolicy=abp_cdn&imwidth=7203" alt="">
+            <div class="card-content">
+                <h3>Royal Biryani</h3>
+                <p>Traditional aromatic rice with rich spices.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="">
+            <div class="card-content">
+                <h3>Signature Grill</h3>
+                <p>Charcoal grilled delicacies served fresh.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947" alt="">
+            <div class="card-content">
+                <h3>Palace Dessert</h3>
+                <p>A sweet ending crafted to perfection.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5" alt="">
+    <div class="about-text">
+        <h2>Welcome to Varthali Palace</h2>
+        <p>
+            Experience elegance, flavor, and tradition blended together.
+            Our chefs prepare each dish with premium ingredients and royal inspiration.
+            Step into an ambiance of warmth, culture, and unforgettable dining.
+        </p>
+        <br>
+        <a href="#" class="btn">Reserve a Table</a>
+    </div>
+</section>
+
+<footer>
+    <h3>Varthali Palace</h3>
+    <p>Open 7 Days a Week | 11 AM – 11 PM</p>
+    <p>123 Royal Street, Your City</p>
+    <p>© 2026 Varthali Palace. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* Scroll Animation */
+
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+        const position = card.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+
+        if(position < screenPosition){
+            card.classList.add('show');
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
